@@ -24,3 +24,25 @@ document.getElementById('project-form').addEventListener('submit', event => {
   note.classList.add('success');
   window.location.href = `mailto:focusconsultingfirst@gmail.com?subject=${subject}&body=${body}`;
 });
+// Compteur de visites Focus’Consulting
+(() => {
+  try {
+    let id = sessionStorage.getItem('focus-visit');
+
+    if (!id) {
+      id = crypto.randomUUID();
+      sessionStorage.setItem('focus-visit', id);
+    }
+
+    fetch(
+      'https://jocelynappia.github.io/Focus_consulting_first/',
+      {
+        method: 'POST',
+        credentials: 'omit',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id }),
+        keepalive: true
+      }
+    ).catch(() => {});
+  } catch (_) {}
+})();
